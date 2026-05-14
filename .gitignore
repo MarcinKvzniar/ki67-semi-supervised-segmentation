@@ -1,0 +1,40 @@
+# Results and model files
+analysis/
+area_segmentation/results/
+nuclei_segmentation/results/
+area_segmentation/models/
+nuclei_segmentation/models/
+nuclei_segmentation/experiments/archive-thesis/
+nuclei_segmentation/experiments/archive-publication/
+area_segmentation/experiments/archive-thesis/
+area_segmentation/experiments/archive-publication/
+
+# Other - not applicable to repo
+area_segmentation/not_used/
+nuclei_segmentation/not_used/
+datasets/
+qupath_projects/
+ds_download/
+
+# Standard Python & Git
+__pycache__/
+*.pyc
+.venv/
+.torch_venv/
+.tf_venv/
+.tf_torch_venv/
+venv/
+.git/
+.env
+
+# IDE config
+.vscode/
+.idea/
+
+# Common artifact types
+**/*.h5
+**/*.keras
+**/*.png
+**/*.json
+**/*.log
+**/logs/

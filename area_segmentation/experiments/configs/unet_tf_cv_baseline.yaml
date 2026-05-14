@@ -1,0 +1,26 @@
+# Paths
+silver_clean_path: /app/datasets/dataset_area/ds_3_classes_0.9_filter/clean
+silver_mask_path:  /app/datasets/dataset_area/ds_3_classes_0.9_filter/mask
+gold_clean_path:   /app/datasets/dataset_area/ds_3_classes_finetune/clean
+gold_mask_path:    /app/datasets/dataset_area/ds_3_classes_finetune/mask
+model_dir:         /app/area_segmentation/models/3_classes_segmentation/unet_cv_baseline/outputs
+visualization_dir: /app/area_segmentation/models/3_classes_segmentation/unet_cv_baseline/outputs
+
+# Training
+batch_size:               64
+epochs:                   60
+n_folds:                  5
+gold_oversampling_factor: 1
+
+# Optimiser
+lr:                      1.0e-4
+weight_decay:            1.0e-5
+grad_clip:               0
+scheduler_factor:        0.5
+scheduler_patience:      5
+scheduler_min_lr:        1.0e-6
+early_stopping_patience: 12
+
+# Loss
+loss_fn: combined_loss          # choices: asymmetric_focal_loss | combined_loss | weighted_focal_loss | weighted_dice_loss
+class_weights: [1.0, 1.0, 1.0]  # [Background, Cancer, Other Tissue]

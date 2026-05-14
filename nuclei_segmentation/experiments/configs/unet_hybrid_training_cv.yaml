@@ -1,0 +1,26 @@
+# Paths
+silver_clean_path: /app/datasets/dataset_nuclei/training_0.9_filter_all/clean
+silver_mask_path:  /app/datasets/dataset_nuclei/training_0.9_filter_all/mask
+gold_clean_path:   /app/datasets/dataset_nuclei/training_annotated/clean
+gold_mask_path:    /app/datasets/dataset_nuclei/training_annotated/mask
+model_dir:         /app/nuclei_segmentation/models/hybrid_training_models/unet_tf_cv_v2
+visualization_dir: /app/nuclei_segmentation/models/hybrid_training_models/unet_tf_cv_v2/outputs
+
+# Training
+batch_size:               64
+epochs:                   120
+n_folds:                  5
+gold_oversampling_factor: 6
+
+# Optimiser
+lr:                      5.0e-4
+weight_decay:            1.0e-5
+scheduler_factor:        0.3
+scheduler_patience:      7
+scheduler_min_lr:        1.0e-7
+early_stopping_patience: 15
+grad_clip:               1.0
+
+# Loss
+class_weights: [1.0, 8.1, 6.1, 2.9]    # [Background, Negative, Positive, Boundaries]
+loss_fn: combined_loss                 # choices: combined_loss | weighted_focal_loss | weighted_dice_loss

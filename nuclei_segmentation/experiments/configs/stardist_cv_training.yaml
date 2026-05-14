@@ -1,0 +1,18 @@
+# Paths
+silver_clean_path: /app/datasets/dataset_nuclei/training_0.9_filter_all/clean
+silver_mask_path:  /app/datasets/dataset_nuclei/training_0.9_filter_all/mask
+gold_clean_path:   /app/datasets/dataset_nuclei/training_annotated/clean
+gold_mask_path:    /app/datasets/dataset_nuclei/training_annotated/mask
+model_dir:         /app/nuclei_segmentation/models/stardist_cv
+
+# Training
+n_folds:                  5
+epochs:                   150
+gold_oversampling_factor: 6
+steps_per_epoch_cap:      100
+max_thresh_images:        200     
+
+# Model
+n_rays:           32
+train_patch_size: [512, 512]
+train_batch_size: 4               

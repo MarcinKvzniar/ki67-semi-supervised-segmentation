@@ -1,0 +1,37 @@
+# Paths
+silver_clean_path: /app/datasets/dataset_area/ds_3_classes_0.9_filter/clean
+silver_mask_path:  /app/datasets/dataset_area/ds_3_classes_0.9_filter/mask
+gold_clean_path:   /app/datasets/dataset_area/ds_3_classes_finetune/clean
+gold_mask_path:    /app/datasets/dataset_area/ds_3_classes_finetune/mask
+model_dir:         /app/area_segmentation/models/3_classes_segmentation/uni2h_uppernet_lora_cv_v1
+visualization_dir: /app/area_segmentation/models/3_classes_segmentation/uni2h_uppernet_lora_cv_v1/outputs
+
+# Training
+input_size:               504
+batch_size:               4
+grad_accum_steps:         4       
+epochs:                   80
+warmup_epochs:            5
+n_folds:                  5
+gold_oversampling_factor: 40
+
+# Optimiser
+lr_lora:                 1.0e-4   
+lr_decoder:              1.0e-4   
+weight_decay:            0.05     
+grad_clip:               1.0
+early_stopping_patience: 20
+
+# Model architecture
+feature_channels:        256      
+vit_intermediate_layers: [5, 11, 17, 23]
+
+# LoRA 
+lora_rank:           16           
+lora_alpha:          32           
+lora_dropout:        0.1          
+lora_target_modules: ["qkv", "proj"]
+
+# Loss
+loss_fn: combined_loss            # choices: combined_loss | weighted_focal_loss | weighted_dice_loss
+class_weights: [9.0, 3.55, 1.0]   # [Background, Cancer, Other Tissue]
